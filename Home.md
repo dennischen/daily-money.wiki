@@ -1,44 +1,48 @@
 Welcome to the daily-money wiki!
 
-## Concepts
-Since it is an android application, the concepts of daily-money below are kept as simple as possible.
+# Concepts
+The concept of daily money phone-application is very simple:  You configure various *Accounts* (`banks.A`, `food.dinner`,) and you record money *Transactions* between them.  You may then view *Reports* with their weekly/monthly/weekly balance and send email with them attached as `CSV` files.
 
-The basic idea is money was transferred from one account to another, user record the detail for each transfer with android phone. This application helps user to record detail, shows weekly/monthly/weekly report and mails csv through the android phone.
+## Accounts
+- Users may create (or use the already created ones) *Accounts* with the following attributes:
+  - *name:* (Since 0.9.5) names maybe hierarchical splitted by ``.`` (dot), Ex: `Food.lunch`, `Food.dinner`.  
+  - *type:* see below for available types and their utility.
+  - *initial-value:* used for calculating the `total-balance`.  
 
-### Account Type
-There are 5 types of account type:
+### Tips for naming Accounts
+- To sort your accounts, add `1,2,..` or `A.B,..` prefixes to the names of your accounts.
+- The name-hierarchy facilitates the selection of *Accounts* when editing *Transaction* details.
+- For hierarchical names, the totals are reported also on all parent prefixes. 
 
-- Income
-- Expense
-- Asset
-- Liability
-- Other
+## Account Types
+Each *Account* belongs to one of the 5 *Account-types*, below.  These define the *balancing-method* to use.  Additionally, the selection-lists for the `From:` and `To:` fields on the *Transaction* details contain certain account-types only.
 
-### Account
-User can create multiple account with a name , initial value, account type and initial value(money) for total balance counting.
+- *Income:* e.g. "salary", "rent". May appear only as `From:` in transaction-details.
+- *Expense:* e.g. "food", "entertainment".  May appear only as `To:` in transaction-details.
+- *Asset:* e.g. "bank-account", "cash". May appear both as `From:` and `To:` in transaction-details.
+- *Liability:* e.g. "credit-card", "loan", "rent". May appear both as `From:` and `To:` in transaction-details.
+- *Other:* an "asset" like type.
 
-### Detail/Transaction
-For each daily-money detail record, user have to fill following data:
+## Transactions
+For each daily-money detail record, user have to fill following details:
 
-- date
-- from account
-- to account
-- value (money)
-- note
+- *Date:* When the Transaction took place.
+- *From:* Any *Income*, *Asset*, *Liability* or *Other* account.
+- *To:* Any *Expense*, *Asset*, *Liability* or *Other* account.
+- *Value:* The money transferred between the accounts.
+- *Note:* Description of the Transaction.
 
-### Rules of single month/year balance counting
+## Transactions(TX) Balancing rules
 
-    INCOME = ΣFrom Detail.value
-    EXPENSE = ΣTo Detail.value
-    ASSET = ΣTo Detail.value - ΣFrom Detail.value
-    LIABILITY = ΣFrom Detail.value - ΣTo Detail.value
-    OTHER = = ΣTo Detail.value - ΣFrom Detail.value
-    Rules of total balance counting
-    INCOME = Σinit + ΣFrom Detail.value
-    EXPENSE = Σinit + ΣTo Detail.value
-    ASSET = Σinit + ΣTo Detail.value - ΣFrom Detail.value
-    LIABILITY = Σinit + ΣFrom Detail.value - ΣTo Detail.value
-    OTHER = = Σinit + ΣTo Detail.value - ΣFrom Detail.value
+### Balance for a time-period (month/year)
 
-All archived Details are not editable and not included in total balance counting.
-The initial value of Asset type account will be updated after Details archived.
+    Balance(Account.Income)    = Σ(TX_From)
+    Balance(Account.Expense)   = Σ(TX_To)
+    Balance(Account.Asset)     = Σ(TX_To) - Σ(TX_From)
+    Balance(Account.Liability) = Σ(TX_From) - Σ(TX_To)
+    Balance(Account.Other)     = Σ(TX_To) - Σ(TX_From)
+
+### Total Balance
+- When calculating the "total" balance in an account, in the formulas above the `initial-value` from each *account* is also added.
+- All archived Details are not editable and not included in total balance counting.
+- The initial value of Asset type account will be updated after Details archived.
